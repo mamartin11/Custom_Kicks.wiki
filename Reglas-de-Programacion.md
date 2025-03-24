@@ -6,12 +6,19 @@ Este documento establece las **reglas esenciales de programación** que deben se
 
 ## **Reglas para Controladores**
 ✔ Los controladores deben seguir el principio de responsabilidad única (SRP). 
+
 ✔ Siempre usar `viewData[]` para pasar datos dinámicos a las vistas.
+
 ✔ Usar comillas simples.   
+
 ✔ Usar gets y sets para accecder a los atributos. 
+
 ✔ De ser necesario, validar la entrada del usuario con `$request->validate()`.  
+
 ✔ Nunca usar `echo`, `print_r()`, `var_dump()` o `dd()` en controladores. 
+
 ✔ Siempre usar `findOrFail()` cuando se espere una única entidad para evitar errores silenciosos. 
+
 ✔ Las rutas deben referenciarse por su nombre -> name().  
 
 ## **Reglas para Modelos**
