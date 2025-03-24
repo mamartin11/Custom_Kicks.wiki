@@ -23,9 +23,13 @@ Este documento establece las **reglas esenciales de programación** que deben se
 
 ## **Reglas para Modelos**
 ✔ Usar belongsTo, hasMany para las relaciones con otras clases.
+
 ✔ Definir un comentario con el nombre, descripción y tipo.
+
 ✔ Definir métodos gets y sets para los atributos nativos de la clase.
+
 ✔ Siempre definir fillable en los modelos para evitar problemas con Mass Assignment.
+
 ✔ Evitar all() en consultas grandes.
 
 ## **Reglas para Vistas**
