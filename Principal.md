@@ -9,7 +9,6 @@ El proyecto Custom Kicks consiste en el desarrollo de una aplicación web basada
 - **Jacobo Restepo Muñoz**
 - **Santiago Rodríguez Duque**
 
-## 📂 Documentación
 🔹 [Entregable](./Entregable)  
 🔹 [Guía de Estilo de Programación](./Guia-de-Estilo)  
 🔹 [Reglas de Programación](./Reglas-de-Programacion)
