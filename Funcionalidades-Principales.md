@@ -79,7 +79,12 @@ php artisan view:clear
 
 `php artisan migrate:status`
 
+## Desarrolladores
 
+* [Miguel Ángel Martínez](https://github.com/mamartin11)
+* [Nicolás Hurtado](https://github.com/NicoHurtado)
+* [Jacobo Restrepo](https://github.com/jacorestrepom)
+* [Santiago Rodríguez](https://github.com/santiagord2004)
 
 
 
