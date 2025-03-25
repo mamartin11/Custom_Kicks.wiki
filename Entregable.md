@@ -27,12 +27,14 @@ Beneficios de la propuesta:
 
 3. **Diagrama de Clases**
      
-![SneakStore-2 drawio-2](https://github.com/user-attachments/assets/1385453b-ab4a-4bae-91de-adc4abd4678a)
+![Diagrama de Clases](https://github.com/user-attachments/assets/089cfbe0-5327-40b9-9708-6abf026f78fe)
+
 
 
 4. **Diagrama de Arquitectura MVC**
    
-![Diagrama Arquitectura](https://github.com/user-attachments/assets/9b721ebe-c9f8-4ecf-91a1-61f06217bd40)
+![Diagrama Arquitectura](https://github.com/user-attachments/assets/9e24d9fa-839d-451a-93a0-622154ea5ceb)
+
 
 
 
