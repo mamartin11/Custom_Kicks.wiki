@@ -51,6 +51,27 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 5. Instalar Dependencias Frontend
+```
+npm install
+npm run dev
+```
+6. Iniciar el Servidor
+`php artisan serve`
+
+## Ruta Principal
+Para acceder a la plataforma, abre en tu navegador:
+`http://127.0.0.1:8000/`
+
+## Comandos Útiles
+* Para limpiar cachés y configuraciones:
+```
+php artisan cache:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+```
+* Para verificar la correcta conexión a la base de datos:
+`php artisan migrate:status`
 
 
 
