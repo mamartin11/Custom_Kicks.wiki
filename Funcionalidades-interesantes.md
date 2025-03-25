@@ -28,6 +28,7 @@ Linea 83
 </div>
 ```
 Linea 15 
+
 **HomeController**
 ```
 $viewData['newest'] = Product::latest()->take(3)->get();
@@ -63,6 +64,7 @@ $query = Product::query();
         }
 ```
 Linea 14
+
 **Product/index.blade.php**
 ```
 <div class="col-md-2">
