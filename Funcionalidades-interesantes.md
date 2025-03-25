@@ -43,7 +43,7 @@ $viewData['newest'] = Product::latest()->take(3)->get();
 
 Linea 13
 
-ProductController
+**ProductController**
 ```
 $query = Product::query();
  
