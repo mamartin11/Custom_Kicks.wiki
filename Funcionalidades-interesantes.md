@@ -109,12 +109,89 @@ Linea 14
 
 ![image](https://github.com/user-attachments/assets/5371645d-24e6-4c8c-97de-d86a6feac28c)
 
+Linea 70 
+order/checkout.blade.php
+`<link rel='stylesheet' href='{{ asset('css/discount-wheel.css') }}'>`
 
+`Public/js/discount-wheel.js`
+
+```
+`document.addEventListener('DOMContentLoaded', function () {
+    const spinButton = document.getElementById('spinButton');
+    const wheel = document.getElementById('wheel');
+    const resultText = document.getElementById('discountResult');
+    const discountValue = document.getElementById('discountValue');
+    const totalAfterDiscount = document.getElementById('totalAfterDiscount');
+    const totalBeforeDiscount = document.getElementById('total');
+    const totalSection = document.getElementById('totalSection'); // Sección de "Total"
+    const discountInfo = document.getElementById('discount-info');
+    const confirmBtn = document.getElementById('confirmBtn');
+ 
+    let angles = [0, 90, 180, 270];
+    let discounts = [10, 20, 50, 0]; // 0 significa "No ganaste"
+ 
+    spinButton.addEventListener('click', function () {
+        let randomIndex = Math.floor(Math.random() * angles.length);
+        let selectedAngle = angles[randomIndex];
+        let selectedDiscount = discounts[randomIndex];
+ 
+        wheel.style.transform = `rotate(${360 * 5 + selectedAngle}deg)`;
+ 
+        setTimeout(() => {
+            if (selectedDiscount === 0) {
+                resultText.textContent = "No discount this time 😢";
+            } else {
+                resultText.textContent = `You won ${selectedDiscount}% off! 🎉`;
+            }
+ 
+            discountValue.textContent = selectedDiscount;
+ 
+            let totalBefore = parseFloat(totalBeforeDiscount.textContent.replace(',', ''));
+            let newTotal = totalBefore - (totalBefore * selectedDiscount / 100);
+            totalAfterDiscount.textContent = newTotal.toFixed(2);
+ 
+            // Ocultar "Total" y mostrar información de descuento
+            totalSection.classList.add('d-none');
+            discountInfo.classList.remove('d-none');
+ 
+            // Ocultar el botón "Spin the Wheel" y mostrar "Confirm Order"
+            document.getElementById('spinWheelBtn').classList.add('d-none');
+            confirmBtn.classList.remove('d-none');
+        }, 3000);
+    });
+});`
+```
 
 **Generación de factura**
 - Después de confirmar su orden, los cliente podrán descargar una factura con el resumen de su orden. 
 
-- Archivo de implementación: 
-
 ![image](https://github.com/user-attachments/assets/bc6f2005-b838-402c-8d4a-5e354c71c3ad)
 
+`Public/js/checkout.js`
+Linea 32
+```
+`document.addEventListener('DOMContentLoaded', function () {
+    const confirmYesBtn = document.getElementById('confirmYesBtn');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const message = document.getElementById('confirmationMessage');
+
+    confirmYesBtn.addEventListener('click', function () {
+        const modalEl = document.getElementById('confirmModal');
+        const modalInstance = bootstrap.Modal.getInstance(modalEl);
+        modalInstance.hide();
+
+        message.classList.remove('d-none');
+
+        confirmBtn.classList.remove('btn-primary');
+        confirmBtn.classList.add('btn-dark');
+        confirmBtn.textContent = 'Imprimir PDF';
+        confirmBtn.removeAttribute('data-bs-toggle');
+        confirmBtn.removeAttribute('data-bs-target');
+        confirmBtn.setAttribute('onclick', "window.print()");
+    });
+});`
+```
+
+Linea 74
+order/checkout.blade.php
+`<script src='{{ asset('js/checkout.js') }}'></script>`
