@@ -29,3 +29,6 @@
 - Después de confirmar su orden, los cliente podrán descargar una factura con el resumen de su orden. 
 
 - Archivo de implementación: 
+
+![image](https://github.com/user-attachments/assets/bc6f2005-b838-402c-8d4a-5e354c71c3ad)
+
