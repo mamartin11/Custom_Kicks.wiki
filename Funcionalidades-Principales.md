@@ -34,12 +34,15 @@ Genera la clave de aplicación de Laravel:
 ### 4. Configurar la Base de Datos
 
 1. Inicia MySQL desde XAMPP u otro servidor local.
+
 2. Crea una base de datos en phpMyAdmin llamada customkicks.
+
 3. Importa el archivo de base de datos:
     * Entra a [phpMyAdmin](http://localhost/phpmyadmin).
     * Selecciona la base de datos `customkicks`.
     * Ve a la pestaña `Importar`.
     * Selecciona el archivo `.sql` que se haya exportado previamente.
+
 4. Asegúrate de configurar correctamente la conexión en el archivo `.env`:
 
 ```
@@ -56,10 +59,12 @@ npm install
 npm run dev
 ```
 6. Iniciar el Servidor
+
 `php artisan serve`
 
 ## Ruta Principal
 Para acceder a la plataforma, abre en tu navegador:
+
 `http://127.0.0.1:8000/`
 
 ## Comandos Útiles
@@ -71,6 +76,7 @@ php artisan route:clear
 php artisan view:clear
 ```
 * Para verificar la correcta conexión a la base de datos:
+
 `php artisan migrate:status`
 
 
