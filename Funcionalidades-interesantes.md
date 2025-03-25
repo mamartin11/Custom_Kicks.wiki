@@ -4,6 +4,9 @@
 
 - Archivo de implementación: 
 
+![image](https://github.com/user-attachments/assets/7f969786-a139-4070-9854-f4c2ca5e62aa)
+
+
 **Filtros de búsqueda**
 - En el listado de productos, se agregaron filtros de búsqueda por precio mínino, precio máximo, talla y marca. Esto permite a los clientes 
 
