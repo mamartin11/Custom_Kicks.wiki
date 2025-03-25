@@ -18,13 +18,16 @@ Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
 
 ### 2. Instalar Dependencias
 Ejecuta el siguiente comando para instalar las dependencias de Laravel:
+
 `composer install`
 
 ### 3. Configurar Variables de Entorno
 Duplica el archivo .env.example y renómbralo como .env:
+
 `cp .env.example .env`
 
 Genera la clave de aplicación de Laravel:
+
 `php artisan key:generate`
 
 ### 4. Configurar la Base de Datos
