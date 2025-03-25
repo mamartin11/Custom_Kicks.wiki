@@ -12,6 +12,9 @@
 
 - Archivo de implementación: 
 
+![image](https://github.com/user-attachments/assets/deb13c74-52b7-42be-87a1-58f11a8180ff)
+
+
 
 **Ruleta de descuentos**
 - Antes de confirmar la orden, los clientes tienen la oportunidad de girar una ruleta en la cual si están de suerte, podrán obtener descuentos de hasta el 50% en la totalidad de su orden. 
