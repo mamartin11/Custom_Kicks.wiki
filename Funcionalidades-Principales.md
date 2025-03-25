@@ -12,9 +12,10 @@ Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
 
 ## Instalación y Configuración
 ### 1. Clonar el Repositorio
-`https://github.com/mamartin11/Custom_Kicks.git`
-
-`cd Custom_Kicks`
+```
+https://github.com/mamartin11/Custom_Kicks.git
+cd Custom_Kicks
+```
 
 ### 2. Instalar Dependencias
 Ejecuta el siguiente comando para instalar las dependencias de Laravel:
@@ -35,10 +36,10 @@ Genera la clave de aplicación de Laravel:
 1. Inicia MySQL desde XAMPP u otro servidor local.
 2. Crea una base de datos en phpMyAdmin llamada customkicks.
 3. Importa el archivo de base de datos:
-* Entra a [phpMyAdmin](http://localhost/phpmyadmin).
-* Selecciona la base de datos `customkicks`.
-* Ve a la pestaña `Importar`.
-* Selecciona el archivo `.sql` que se haya exportado previamente.
+    * Entra a [phpMyAdmin](http://localhost/phpmyadmin).
+    * Selecciona la base de datos `customkicks`.
+    * Ve a la pestaña `Importar`.
+    * Selecciona el archivo `.sql` que se haya exportado previamente.
 4. Asegúrate de configurar correctamente la conexión en el archivo `.env`:
 
 ```
@@ -49,6 +50,7 @@ DB_DATABASE=customkicks
 DB_USERNAME=root
 DB_PASSWORD=
 ```
+5. Instalar Dependencias Frontend
 
 
 
