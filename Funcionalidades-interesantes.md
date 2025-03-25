@@ -6,7 +6,8 @@
 
 ![image](https://github.com/user-attachments/assets/7f969786-a139-4070-9854-f4c2ca5e62aa)
 
-Linea 83 
+Linea 83
+
 **index.blade.php**
 ```
 <div class="row mt-4">
@@ -40,6 +41,7 @@ $viewData['newest'] = Product::latest()->take(3)->get();
 ![image](https://github.com/user-attachments/assets/deb13c74-52b7-42be-87a1-58f11a8180ff)
 
 Linea 13
+
 ProductController
 ```
 $query = Product::query();
@@ -61,7 +63,7 @@ $query = Product::query();
         }
 ```
 Linea 14
-Product/index.blade.php
+**Product/index.blade.php**
 ```
 <div class="col-md-2">
 <input type="number" name="min_price" class="form-control" placeholder={{ __('product/index.placeholder_minprice') }} 
