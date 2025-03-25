@@ -21,6 +21,9 @@
 
 - Archivo de implementación: 
 
+![image](https://github.com/user-attachments/assets/5371645d-24e6-4c8c-97de-d86a6feac28c)
+
+
 
 **Generación de factura**
 - Después de confirmar su orden, los cliente podrán descargar una factura con el resumen de su orden. 
