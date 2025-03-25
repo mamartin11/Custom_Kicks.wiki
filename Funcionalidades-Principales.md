@@ -41,19 +41,14 @@ Genera la clave de aplicación de Laravel:
 * Selecciona el archivo `.sql` que se haya exportado previamente.
 4. Asegúrate de configurar correctamente la conexión en el archivo `.env`:
 
-```ini
+```
 DB_CONNECTION=mysql
-
 DB_HOST=127.0.0.1
-
 DB_PORT=3306
-
 DB_DATABASE=customkicks
-
 DB_USERNAME=root
-
 DB_PASSWORD=
-
+```
 
 
 
