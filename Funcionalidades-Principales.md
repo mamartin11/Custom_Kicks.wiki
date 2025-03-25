@@ -4,7 +4,7 @@ Este proyecto es una tienda virtual de zapatos personalizados desarrollada en La
 ## Requisitos Previos
 Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
 * [Git](https://git-scm.com)
-* [PHP 8.x](https://www.php.net/)]
+* [PHP 8.x](https://www.php.net/)
 * [Composer](https://getcomposer.org/)
 * [XAMPP](https://www.apachefriends.org/)
 * [Node.js y NPM](https://nodejs.org/)
