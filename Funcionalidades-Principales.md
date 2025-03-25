@@ -13,5 +13,14 @@ Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
 ## Instalación y Configuración
 ### 1. Clonar el Repositorio
 `https://github.com/mamartin11/Custom_Kicks.git`
+
 `cd Custom_Kicks`
+
+
+
+
+
+
+
+
 
