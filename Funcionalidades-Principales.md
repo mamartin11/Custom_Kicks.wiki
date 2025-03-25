@@ -16,7 +16,33 @@ Antes de comenzar, asegúrate de tener instalados los siguientes componentes:
 
 `cd Custom_Kicks`
 
+### 2. Instalar Dependencias
+Ejecuta el siguiente comando para instalar las dependencias de Laravel:
+`composer install`
 
+### 3. Configurar Variables de Entorno
+Duplica el archivo .env.example y renómbralo como .env:
+`cp .env.example .env`
+
+Genera la clave de aplicación de Laravel:
+`php artisan key:generate`
+
+### 4. Configurar la Base de Datos
+
+1. Inicia MySQL desde XAMPP u otro servidor local.
+2. Crea una base de datos en phpMyAdmin llamada customkicks.
+3. Importa el archivo de base de datos:
+* Entra a [phpMyAdmin](http://localhost/phpmyadmin).
+* Selecciona la base de datos `customkicks`.
+* Ve a la pestaña `Importar`.
+* Selecciona el archivo `.sql` que se haya exportado previamente.
+4. Asegúrate de configurar correctamente la conexión en el archivo `.env`:
+`DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=customkicks
+DB_USERNAME=root
+DB_PASSWORD=`
 
 
 
