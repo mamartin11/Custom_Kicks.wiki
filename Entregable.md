@@ -32,7 +32,7 @@ Beneficios de la propuesta:
 
 4. **Diagrama de Arquitectura MVC**
    
-![Diagrama Arquitectura](https://github.com/user-attachments/assets/e62126ce-6fef-4a52-8357-cdeeffd5c181)
+![Diagrama Arquitectura](https://github.com/user-attachments/assets/9b721ebe-c9f8-4ecf-91a1-61f06217bd40)
 
 
 
