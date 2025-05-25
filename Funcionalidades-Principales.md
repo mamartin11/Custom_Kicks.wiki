@@ -11,4 +11,4 @@
 **Carrito**
 - Aquí los clientes podrán ver el resumen de todos sus items seleccionados y proceder a realizar, confirmar y pagar la orden.
 
-![FP3](https://github.com/user-attachments/assets/3e60b5e4-f321-4d3c-8f1a-25e8fc05161c)
+![image](https://github.com/user-attachments/assets/180311f1-4018-441b-94b0-909199f89576)
