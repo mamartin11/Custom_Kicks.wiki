@@ -1,65 +1,164 @@
-# Reglas de Programación en Custom Kicks
+# Guía de Estilo para Proyectos Laravel
 
-Este documento establece las **reglas esenciales de programación** que deben seguirse en el desarrollo del proyecto **Custom Kicks** en Laravel.  
+Esta guía define las reglas básicas que **todo el equipo debe seguir** al trabajar con controladores, modelos, vistas y rutas en Laravel. Está pensada para que cualquier persona, sin importar su nivel, pueda entender cómo mantener el código **ordenado, limpio y profesional**.
 
 ---
 
-## **Reglas para Controladores**
-✔ Los controladores deben seguir el principio de responsabilidad única (SRP). 
+## Reglas para Controladores
 
-✔ Siempre usar `viewData[]` para pasar datos dinámicos a las vistas.
 
-✔ Usar comillas simples.   
+1. **Un controlador, una responsabilidad**  
+   Cada controlador debe encargarse de una sola cosa. Por ejemplo: `UserController` solo debe gestionar usuarios, no productos.
 
-✔ Usar gets y sets para accecder a los atributos. 
+2. **Pasar datos a la vista con `viewData[]`**  
+   No usar `compact()` o pasar variables sueltas. Siempre usar `$this->viewData['clave'] = valor;` para claridad y uniformidad.
 
-✔ De ser necesario, validar la entrada del usuario con `$request->validate()`.  
+3. **Siempre usar comillas simples**  
+   Ejemplo correcto: `'Hola'`  
+   Ejemplo incorrecto: `"Hola"`
 
-✔ Nunca usar `echo`, `print_r()`, `var_dump()` o `dd()` en controladores. 
+4. **Nunca acceder directamente a atributos**  
+   Usa métodos `get` y `set`. Por ejemplo:  
+   ```php
+   $user->getName(); // ✔️
+   $user->name;      // ❌
+   ```
 
-✔ Siempre usar `findOrFail()` cuando se espere una única entidad para evitar errores silenciosos. 
+5. **Prohibido usar `echo`, `print_r()`, `var_dump()` o `dd()`**  
+   Esto ensucia el código y puede causar errores. Usa logs si necesitas depurar.
 
-✔ Las rutas deben referenciarse por su nombre -> name().  
+6. **Usar `findOrFail()`**  
+   Si esperas encontrar solo un resultado en la base de datos, usa:  
+   ```php
+   $user = User::findOrFail($id);
+   ```
 
-## **Reglas para Modelos**
-✔ Usar belongsTo, hasMany para las relaciones con otras clases.
+7. **Siempre nombrar las rutas**  
+   Así puedes referenciar fácilmente desde el código con `route('nombre.ruta')`.
 
-✔ Definir un comentario con el nombre, descripción y tipo.
+---
 
-✔ Definir métodos gets y sets para los atributos nativos de la clase.
+## Reglas para Modelos
 
-✔ Siempre definir fillable en los modelos para evitar problemas con Mass Assignment.
 
-✔ Evitar all() en consultas grandes.
+1. **Usar métodos `belongsTo`, `hasMany`, etc.**  
+   Ejemplo:  
+   ```php
+   public function orders() {
+       return $this->hasMany(Order::class);
+   }
+   ```
 
-## **Reglas para Vistas**
-✔ Todas las vistas deben estar en archivos Blade (.blade.php).
+2. **Agregar comentarios descriptivos arriba de cada clase**  
+   Incluye los atributos - tipado - descripcion  
+   ```php
+   /**
+     * ATTRIBUTES
+     * $this->attributes['id'] - int - contains the order primary key (id)
+     * $this->attributes['subtotal'] - int - contains the price of each item
+     * $this->attributes['product_id'] - int - contains the product id
+     * $this->attributes['customization_id'] - int - contains the customization id
+     * $this->attributes['created_at'] - timestamp - contains the item creation date
+     * $this->attributes['updated_at'] - timestamp - contains the item update date
+     */
+   ```
 
-✔ Nunca abrir y cerrar PHP (<?php ?>) dentro de una vista.
+3. **Siempre usar `getters` y `setters` para atributos**  
+   Nunca accedas directamente a los atributos del modelo.
 
-✔ No 'Quemar' texto en las vistas, Usar lang en su lugar.
+4. **Usar `$fillable`**  
+   Para proteger contra *mass assignment*, siempre especifica qué campos se pueden llenar:  
+   ```php
+   protected $fillable = ['name', 'email', 'password'];
+   ```
 
-✔ Crear un archivo .php en lang para cada vista.
+5. **Validar los datos del usuario**  
+   Crear funciones validations Antes de procesar la información, usa:  
+   ```php
+   public static function validations($request)
+    {
+        $request->validate([
+            'subtotal' => 'required|integer',
+            'product_id' => 'required|integer',
+            'customization_id' => 'required|integer',
+            'order_id' => 'required|integer',
+        ]);
+    }
+   ```
 
-✔ Siempre extender de layouts.app.
+5. **Evitar `Model::all()` en tablas grandes**  
+   Usa paginación o filtros para no traer demasiados datos.
 
-✔ Archivos CSS y JS deben ir en publico/CSS y public/JS, No en la vista a menos de que sea necesario para alguna funcion.
+---
 
-✔ Usar @foreach, @if en lugar de PHP puro en Blade.
+## Reglas para Vistas
 
-✔ Todas las variables deben ser sanitizadas con {{ }} en lugar de {!! !!} a menos que sea estrictamente necesario.
 
-✔ Nunca acceder directamente a modelos en la vista, siempre pasar datos desde viewData.
+1. **Todas las vistas deben ser archivos `.blade.php`**  
+   No uses `.php` puro. Ejemplo: `home.blade.php`
 
-## **Reglas para Rutas**
-✔ Toda ruta debe estar en routes/web.php.
+2. **Nunca abrir PHP puro (`<?php ?>`)**  
+   Usa las directivas de Blade: `@if`, `@foreach`, etc.
 
-✔ Nunca definir rutas en archivos de controladores.
+3. **Evitar textos fijos o "quemados"**  
+   Usa archivos de traducción con `@lang('archivo.clave')`.
 
-✔ Usar comillas simples. 
+4. **Crear archivo de idioma para cada vista**  
+   En `resources/lang/es/vista.php`, crea claves con los textos necesarios.
 
-✔ Todas las rutas deben usar nombres (name()) para facilitar su referencia en Blade y controladores.
+5. **Todas las vistas deben extender `layouts.app`**  
+   Así mantienes un diseño base consistente.
 
-✔ Agrupar las rutas acorde a su controlador correspondiente usando función().
+6. **Archivos CSS y JS van en `public/css` y `public/js`**  
+   No deben estar escritos directamente en las vistas, a menos que sea estrictamente necesario para una función específica.
 
-✔ Importar los modelos usando use en vez de usar la ruta completa directamente en la definición de la ruta.
+7. **Usar `@foreach`, `@if`, etc.**  
+   No escribas lógica PHP directamente.  
+   ```blade
+   @foreach ($users as $user)
+       <p>{{ $user->getName() }}</p>
+   @endforeach
+   ```
+
+8. **Sanitizar siempre con `{{ }}`**  
+   Esto evita inyecciones de código. Usa `{!! !!}` solo si estás 100% seguro de lo que haces.
+
+9. **Nunca acceder directamente a modelos en la vista**  
+   Pasa solo los datos necesarios usando `viewData[]` desde el controlador.
+
+---
+
+## Reglas para Rutas
+
+1. **Todas las rutas deben estar en `routes/web.php`**  
+   No escribir rutas en otros archivos o directamente en los controladores.
+
+2. **Nunca definir rutas dentro del controlador**  
+   Mantén el archivo `web.php` como único lugar de definición. O en su defecto si es un endpoint de API usar api.php
+
+3. **Siempre usar comillas simples**  
+   Ejemplo correcto: `Route::get('/home', 'HomeController@index');`
+
+4. **Nombrar todas las rutas**  
+   Facilita su uso desde Blade y controladores.  
+   ```php
+   ->name('home.index');
+   ```
+
+5. **Agrupar rutas por controlador con `function ()`**  
+   Esto ordena el archivo `web.php`.  
+   ```php
+   // Product Routes
+   Route::controller(ProductController::class)->group(function () {
+      Route::get('/products', 'index')->name('product.index');
+      Route::get('/products/{id}', 'show')->name('product.show');
+   });
+   ```
+
+6. **Importar modelos con `use`**  
+   No uses rutas completas. Correcto:  
+   ```php
+   use App\Models\User;
+   ```
+
+---
