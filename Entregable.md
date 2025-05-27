@@ -33,7 +33,8 @@ Beneficios de la propuesta:
 
 4. **Diagrama de Arquitectura MVC**
    
-![Diagrama Arquitectura](https://github.com/user-attachments/assets/9e24d9fa-839d-451a-93a0-622154ea5ceb)
+![CustomKicks Architecture Diagram](https://github.com/user-attachments/assets/bf09d39f-79a2-49d4-b428-6869513eed75)
+
 
 
 
